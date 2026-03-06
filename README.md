@@ -1,141 +1,261 @@
-# 🚀 Welcome to Z.ai Code Scaffold
+# 🚚 RouteMaster - Warehouse Order Picker System
 
-A modern, production-ready web application scaffold powered by cutting-edge technologies, designed to accelerate your development with [Z.ai](https://chat.z.ai)'s AI-powered coding assistance.
+A modern web application for calculating optimal warehouse picking routes using BFS (Breadth-First Search) algorithm with TSP optimization.
 
-## ✨ Technology Stack
+## 🎯 Overview
 
-This scaffold provides a robust foundation built with:
+RouteMaster is a warehouse order picker system that calculates the shortest path for warehouse workers to collect items efficiently. It uses BFS algorithm to find the shortest path between points and optimizes the visiting order using permutation-based TSP (Traveling Salesman Problem) solving.
 
-### 🎯 Core Framework
-- **⚡ Next.js 16** - The React framework for production with App Router
-- **📘 TypeScript 5** - Type-safe JavaScript for better developer experience
-- **🎨 Tailwind CSS 4** - Utility-first CSS framework for rapid UI development
+![RouteMaster Demo](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=for-the-badge&logo=typescript)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?style=for-the-badge&logo=tailwind-css)
 
-### 🧩 UI Components & Styling
-- **🧩 shadcn/ui** - High-quality, accessible components built on Radix UI
-- **🎯 Lucide React** - Beautiful & consistent icon library
-- **🌈 Framer Motion** - Production-ready motion library for React
-- **🎨 Next Themes** - Perfect dark mode in 2 lines of code
+## ✨ Features
 
-### 📋 Forms & Validation
-- **🎣 React Hook Form** - Performant forms with easy validation
-- **✅ Zod** - TypeScript-first schema validation
+- **🧭 BFS Pathfinding** - Optimal shortest path calculation using Breadth-First Search
+- **🎯 Multi-Target Optimization** - TSP-style optimization for visiting multiple targets
+- **📊 Interactive Grid Visualization** - Real-time animated path visualization
+- **📱 Responsive Design** - Works on desktop and mobile devices
+- **🌙 Dark Mode Support** - Automatic theme switching
+- **📤 Export Results** - Copy or download pathfinding results as JSON
 
-### 🔄 State Management & Data Fetching
-- **🐻 Zustand** - Simple, scalable state management
-- **🔄 TanStack Query** - Powerful data synchronization for React
-- **🌐 Fetch** - Promise-based HTTP request
+## 🏗️ Project Structure
 
-### 🗄️ Database & Backend
-- **🗄️ Prisma** - Next-generation TypeScript ORM
-- **🔐 NextAuth.js** - Complete open-source authentication solution
-
-### 🎨 Advanced UI Features
-- **📊 TanStack Table** - Headless UI for building tables and datagrids
-- **🖱️ DND Kit** - Modern drag and drop toolkit for React
-- **📊 Recharts** - Redefined chart library built with React and D3
-- **🖼️ Sharp** - High performance image processing
-
-### 🌍 Internationalization & Utilities
-- **🌍 Next Intl** - Internationalization library for Next.js
-- **📅 Date-fns** - Modern JavaScript date utility library
-- **🪝 ReactUse** - Collection of essential React hooks for modern development
-
-## 🎯 Why This Scaffold?
-
-- **🏎️ Fast Development** - Pre-configured tooling and best practices
-- **🎨 Beautiful UI** - Complete shadcn/ui component library with advanced interactions
-- **🔒 Type Safety** - Full TypeScript configuration with Zod validation
-- **📱 Responsive** - Mobile-first design principles with smooth animations
-- **🗄️ Database Ready** - Prisma ORM configured for rapid backend development
-- **🔐 Auth Included** - NextAuth.js for secure authentication flows
-- **📊 Data Visualization** - Charts, tables, and drag-and-drop functionality
-- **🌍 i18n Ready** - Multi-language support with Next Intl
-- **🚀 Production Ready** - Optimized build and deployment settings
-- **🤖 AI-Friendly** - Structured codebase perfect for AI assistance
+```
+RouteMaster/
+├── src/
+│   ├── app/
+│   │   ├── page.tsx              # Main frontend UI component
+│   │   ├── layout.tsx            # Root layout
+│   │   ├── globals.css           # Global styles
+│   │   └── api/
+│   │       ├── route.ts          # Base API route
+│   │       └── routemaster/
+│   │           └── route.ts      # Pathfinding API endpoint
+│   ├── components/
+│   │   └── ui/                   # shadcn/ui components
+│   ├── hooks/                    # Custom React hooks
+│   └── lib/
+│       ├── pathfinding.ts        # Core BFS pathfinding algorithm
+│       ├── db.ts                 # Database configuration
+│       └── utils.ts              # Utility functions
+├── prisma/
+│   └── schema.prisma             # Database schema
+├── public/                       # Static assets
+├── package.json                  # Dependencies
+├── tailwind.config.ts            # Tailwind configuration
+├── tsconfig.json                 # TypeScript configuration
+└── README.md                     # This file
+```
 
 ## 🚀 Quick Start
 
+### Prerequisites
+
+- Node.js 18+ or Bun
+- npm, yarn, or bun
+
+### Installation
+
 ```bash
+# Clone the repository
+git clone https://github.com/sariyakhanamaiml2024-eng/ROUTE.git
+
+# Navigate to project directory
+cd ROUTE
+
 # Install dependencies
 bun install
+# or
+npm install
 
 # Start development server
 bun run dev
+# or
+npm run dev
+```
 
-# Build for production
+Open [http://localhost:3000](http://localhost:3000) to see the application.
+
+### Build for Production
+
+```bash
 bun run build
+# or
+npm run build
 
-# Start production server
 bun start
+# or
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to see your application running.
+## 📖 How It Works
 
-## 🤖 Powered by Z.ai
+### Grid System
 
-This scaffold is optimized for use with [Z.ai](https://chat.z.ai) - your AI assistant for:
+The warehouse is represented as a 2D grid where:
+- `0` = Walkable path (empty space)
+- `1` = Obstacle (shelves, walls, etc.)
+- `2` = Target item location
 
-- **💻 Code Generation** - Generate components, pages, and features instantly
-- **🎨 UI Development** - Create beautiful interfaces with AI assistance  
-- **🔧 Bug Fixing** - Identify and resolve issues with intelligent suggestions
-- **📝 Documentation** - Auto-generate comprehensive documentation
-- **🚀 Optimization** - Performance improvements and best practices
+### Algorithm
 
-Ready to build something amazing? Start chatting with Z.ai at [chat.z.ai](https://chat.z.ai) and experience the future of AI-powered development!
+1. **BFS (Breadth-First Search)**: Finds the shortest path between two points
+2. **TSP Optimization**: For multiple targets, the algorithm evaluates all permutations to find the optimal visiting order
 
-## 📁 Project Structure
+### Input Format
 
+```json
+{
+  "grid": [
+    [0, 0, 0, 0],
+    [0, 1, 1, 0],
+    [0, 0, 0, 0],
+    [0, 2, 0, 0]
+  ],
+  "start": [0, 0],
+  "targets": [[3, 1]]
+}
 ```
-src/
-├── app/                 # Next.js App Router pages
-├── components/          # Reusable React components
-│   └── ui/             # shadcn/ui components
-├── hooks/              # Custom React hooks
-└── lib/                # Utility functions and configurations
+
+### Output Format
+
+```json
+{
+  "total_steps": 5,
+  "path": [[0,0], [1,0], [2,0], [3,0], [3,1]],
+  "target_reached": true,
+  "execution_time_ms": 2
+}
 ```
 
-## 🎨 Available Features & Components
+## 🔌 API Endpoints
 
-This scaffold includes a comprehensive set of modern web development tools:
+### POST `/api/routemaster`
 
-### 🧩 UI Components (shadcn/ui)
-- **Layout**: Card, Separator, Aspect Ratio, Resizable Panels
-- **Forms**: Input, Textarea, Select, Checkbox, Radio Group, Switch
-- **Feedback**: Alert, Toast (Sonner), Progress, Skeleton
-- **Navigation**: Breadcrumb, Menubar, Navigation Menu, Pagination
-- **Overlay**: Dialog, Sheet, Popover, Tooltip, Hover Card
-- **Data Display**: Badge, Avatar, Calendar
+Calculate the shortest path for warehouse picking.
 
-### 📊 Advanced Data Features
-- **Tables**: Powerful data tables with sorting, filtering, pagination (TanStack Table)
-- **Charts**: Beautiful visualizations with Recharts
-- **Forms**: Type-safe forms with React Hook Form + Zod validation
+**Request Body:**
+```json
+{
+  "grid": number[][],
+  "start": [number, number],
+  "targets": [number, number][]
+}
+```
 
-### 🎨 Interactive Features
-- **Animations**: Smooth micro-interactions with Framer Motion
-- **Drag & Drop**: Modern drag-and-drop functionality with DND Kit
-- **Theme Switching**: Built-in dark/light mode support
+**Response:**
+```json
+{
+  "total_steps": number,
+  "path": [number, number][],
+  "target_reached": boolean,
+  "execution_time_ms": number
+}
+```
 
-### 🔐 Backend Integration
-- **Authentication**: Ready-to-use auth flows with NextAuth.js
-- **Database**: Type-safe database operations with Prisma
-- **API Client**: HTTP requests with Fetch + TanStack Query
-- **State Management**: Simple and scalable with Zustand
+### GET `/api/routemaster`
 
-### 🌍 Production Features
-- **Internationalization**: Multi-language support with Next Intl
-- **Image Optimization**: Automatic image processing with Sharp
-- **Type Safety**: End-to-end TypeScript with Zod validation
-- **Essential Hooks**: 100+ useful React hooks with ReactUse for common patterns
+Returns API information and example usage.
 
-## 🤝 Get Started with Z.ai
+## 🛠️ Technology Stack
 
-1. **Clone this scaffold** to jumpstart your project
-2. **Visit [chat.z.ai](https://chat.z.ai)** to access your AI coding assistant
-3. **Start building** with intelligent code generation and assistance
-4. **Deploy with confidence** using the production-ready setup
+### Frontend
+- **Next.js 16** - React framework with App Router
+- **TypeScript 5** - Type-safe JavaScript
+- **Tailwind CSS 4** - Utility-first CSS framework
+- **shadcn/ui** - Beautiful, accessible UI components
+- **Framer Motion** - Smooth animations
+- **Lucide React** - Beautiful icons
+
+### Backend
+- **Next.js API Routes** - Serverless API endpoints
+- **Prisma** - Database ORM (configurable)
+- **BFS Algorithm** - Shortest path calculation
+
+### Development Tools
+- **ESLint** - Code linting
+- **Bun** - Fast package manager
+
+## 📊 Example Use Cases
+
+1. **Single Item Pickup**: Calculate path to one target location
+2. **Multi-Item Order**: Find optimal route to collect multiple items
+3. **Warehouse Layout Testing**: Test different warehouse configurations
+
+## 🎨 UI Components
+
+The application uses shadcn/ui components for a consistent, accessible interface:
+
+- Cards for input/output sections
+- Textarea for JSON input
+- Buttons for actions (Calculate, Reset, Replay)
+- Badges for status indicators
+- Tabs for formatted/raw output view
+- Alert for error display
+
+## 🧪 Testing Different Scenarios
+
+### Simple Single Target
+```json
+{
+  "grid": [[0, 0, 0], [0, 0, 0], [0, 2, 0]],
+  "start": [0, 0],
+  "targets": [[2, 1]]
+}
+```
+
+### Multiple Targets
+```json
+{
+  "grid": [
+    [0, 0, 0, 0],
+    [0, 1, 1, 0],
+    [0, 0, 0, 0],
+    [0, 2, 2, 0]
+  ],
+  "start": [0, 0],
+  "targets": [[3, 1], [3, 2]]
+}
+```
+
+### With Obstacles
+```json
+{
+  "grid": [
+    [0, 0, 1, 0],
+    [1, 0, 1, 0],
+    [0, 0, 0, 0],
+    [0, 1, 2, 0]
+  ],
+  "start": [0, 0],
+  "targets": [[3, 2]]
+}
+```
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+## 👥 Authors
+
+- **HACKARENA 2026** - RouteMaster Team
+
+## 🙏 Acknowledgments
+
+- Built with Next.js and React
+- UI components from shadcn/ui
+- Icons from Lucide
+- Algorithm inspired by warehouse optimization research
 
 ---
 
-Built with ❤️ for the developer community. Supercharged by [Z.ai](https://chat.z.ai) 🚀
+**Built with ❤️ for HACKARENA 2026**
